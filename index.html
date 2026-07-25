@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --text: #1f2937;
+        --primary: #2563eb;
+        --secondary: #0f172a;
+        --card: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: min(1100px, 90%);
+        margin: 0 auto;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0f172a, #2563eb);
+        color: white;
+        padding: 1.2rem 0 4rem;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3rem;
+      }
+
+      .logo {
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        color: #e2e8f0;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-text p {
+        font-size: 1.05rem;
+        margin-bottom: 1rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background: white;
+        color: var(--primary);
+        padding: 0.8rem 1.2rem;
+        border-radius: 999px;
+        font-weight: bold;
+        transition: transform 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.14);
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: fadeUp 0.8s ease both;
+      }
+
+      .hero-card h3 {
+        margin-top: 0;
+      }
+
+      section {
+        padding: 4rem 0;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 1.2rem;
+        color: var(--secondary);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--card);
+        padding: 1.5rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        animation: fadeUp 0.8s ease both;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project {
+        padding: 1.2rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .tags span {
+        background: #dbeafe;
+        color: var(--primary);
+        font-size: 0.85rem;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+      }
+
+      .contact-card {
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem 0 2rem;
+        color: #64748b;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero-content,
+        .about-grid,
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <nav>
+          <a class="logo" href="#">Rishabh Dev</a>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Hi, I’m a web developer.</h1>
+            <p>I build modern, responsive websites with clean design and practical user experience.</p>
+            <a class="btn" href="#projects">See My Work</a>
+          </div>
+
+          <div class="hero-card">
+            <h3>Current Focus</h3>
+            <p>HTML5, CSS3, JavaScript, and responsive design.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">About Me</h2>
+          <div class="about-grid">
+            <div class="card">
+              <h3>Who I Am</h3>
+              <p>I’m a self-driven developer who enjoys turning ideas into simple, useful websites. I focus on clarity, performance, and polished user experience.</p>
+            </div>
+            <div class="card">
+              <h3>Skills</h3>
+              <p>Responsive layouts, CSS styling, front-end logic, and clean semantic markup.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects-grid">
+            <article class="card project">
+              <h3>Portfolio Site</h3>
+              <p>A personal website with a modern layout and smooth visuals.</p>
+              <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+              </div>
+            </article>
+
+            <article class="card project">
+              <h3>Landing Page</h3>
+              <p>A clean product page designed to be easy to read and navigate.</p>
+              <div class="tags">
+                <span>Flexbox</span>
+                <span>Responsive</span>
+              </div>
+            </article>
+
+            <article class="card project">
+              <h3>Web App UI</h3>
+              <p>A simple interface with clear sections and interactive styling.</p>
+              <div class="tags">
+                <span>UI</span>
+                <span>Animation</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="card contact-card">
+            <h2>Let’s build something great</h2>
+            <p>Feel free to reach out for collaborations, projects, or new ideas.</p>
+            <a class="btn" href="mailto:you@example.com">Email Me</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 Rishabh Dev</div>
+    </footer>
+  </body>
+</html>
